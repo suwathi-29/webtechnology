@@ -1,0 +1,301 @@
+/* ===== GENERAL SETTINGS ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f7fc;
+    color: #252b40;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ===== HEADER ===== */
+
+.header {
+    background: linear-gradient(135deg, #101b40, #283e78);
+    color: white;
+    padding: 20px 6%;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.header p {
+    margin-top: 4px;
+    color: #dbe4ff;
+    font-size: 15px;
+}
+
+/* ===== NAVIGATION ===== */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+nav a {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 12px;
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    background-color:blueviolet;
+    color: #17254d;
+}
+
+/* ===== TECHNICAL HERO SECTION ===== */
+
+.events-hero {
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    color: white;
+
+        background: linear-gradient(
+        120deg,
+        #202d70,
+        #343b91,
+        #292e72
+    );
+}
+
+.events-hero .eyebrow {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.events-hero h1 {
+    font-size: 44px;
+    margin-bottom: 15px;
+}
+
+.events-hero p {
+    font-size: 17px;
+}
+
+/* ===== EVENTS SECTION ===== */
+
+.all-events {
+    padding: 55px 7%;
+    background-color: #f5f7fc;
+}
+
+.all-events h2 {
+    text-align: center;
+    color: #1c2d5b;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    text-align: center;
+    color: #687087;
+    margin-bottom: 35px;
+}
+
+/* ===== EVENTS GRID ===== */
+
+.all-event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 30px;
+}
+
+/* ===== EVENT CARDS ===== */
+
+.all-event-card {
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(25, 39, 80, 0.10);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.all-event-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(25, 39, 80, 0.18);
+}
+
+/* ===== EVENT IMAGES ===== */
+
+.all-event-card img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+/* ===== EVENT DETAILS ===== */
+
+.all-event-info {
+    padding: 22px;
+}
+
+.event-label {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.technical-label {
+    background-color: #e2eaff;
+    color: #254c9c;
+}
+
+.all-event-info h3 {
+    color: #1c2d5b;
+    font-size: 21px;
+    margin: 14px 0 10px;
+}
+
+.all-event-info p {
+    color: #626b80;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.all-event-info .event-date,
+.all-event-info .event-venue {
+    font-size: 13px;
+}
+
+/* ===== REGISTER BUTTON ===== */
+
+.register-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 11px 18px;
+    border-radius: 7px;
+    background-color: #263e7a;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.register-btn:hover {
+    background-color: #7041c1;
+    color: #17254d;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    background-color: #101b40;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 20px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* ===== TABLET RESPONSIVE DESIGN ===== */
+
+@media (max-width: 900px) {
+    .all-event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .events-hero h1 {
+        font-size: 36px;
+    }
+
+    .all-events {
+        padding: 45px 5%;
+    }
+}
+
+/* ===== MOBILE RESPONSIVE DESIGN ===== */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    nav {
+        gap: 6px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 8px 9px;
+    }
+
+    .events-hero {
+        min-height: 280px;
+        padding: 40px 18px;
+    }
+
+    .events-hero h1 {
+        font-size: 30px;
+    }
+
+    .events-hero p {
+        font-size: 15px;
+    }
+
+    .events-hero .eyebrow {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .all-events {
+        padding: 35px 5%;
+    }
+
+    .all-events h2 {
+        font-size: 26px;
+    }
+
+    .all-event-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .all-event-card img {
+        height: 220px;
+    }
+
+    .all-event-info {
+        padding: 18px;
+    }
+}

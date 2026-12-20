@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Registrations | CampusConnect</title>
+    <link rel="stylesheet" href="style6.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">🎓 CampusConnect</div>
+        <p>Nova College of Engineering</p>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="events.html">All Events</a>
+            <a href="technical.html">Technical</a>
+            <a href="cultural.html">Cultural</a>
+            <a href="register.html">Register</a>
+            <a href="my-registrations.html">My Registrations</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="my-hero">
+        <p>YOUR CAMPUS JOURNEY</p>
+        <h1>My Registrations 📋</h1>
+        <p>View the events you have registered for.</p>
+    </section>
+
+    <!-- Registration Details -->
+    <main class="registrations-section">
+
+        <div class="section-heading">
+            <h2>Your Registered Events</h2>
+            <p>All your registration details in one place.</p>
+        </div>
+
+        <div id="registrationList" class="registration-grid"></div>
+
+        <div id="emptyMessage" class="empty-message">
+            <div class="empty-icon">📅</div>
+            <h3>No Registrations Yet!</h3>
+            <p>You have not registered for any events.</p>
+            <a href="events.html" class="explore-btn">Explore Events</a>
+        </div>
+
+        <p id="totalCount" class="total-count"></p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 CampusConnect | Nova College of Engineering</p>
+        <p>Learn • Connect • Celebrate</p>
+    </footer>
+
+    <script>
+        const registrationList =
+            document.getElementById("registrationList");
+
+        const emptyMessage =
+            document.getElementById("emptyMessage");
+
+        const totalCount =
+            document.getElementById("totalCount");
+
+        function displayRegistrations() {
+            let registrations = [];
+
+            try {
+                registrations = JSON.parse(
+                    localStorage.getItem("campusRegistrations") || "[]"
+                );
+
+                if (!Array.isArray(registrations)) {
+                    registrations = [];
+                }
+            } catch (error) {
+                registrations = [];
+            }
+
+            registrationList.innerHTML = "";
+
+            if (registrations.length === 0) {
+                emptyMessage.style.display = "block";
+                totalCount.textContent = "";
+                return;
+            }
+
+            emptyMessage.style.display = "none";
+
+            registrations.forEach(function(item, index) {
+                const card = document.createElement("div");
+                card.className = "registration-card";
+
+                const badge = document.createElement("span");
+                badge.className = "category-badge";
+                badge.textContent = item.category || "Event";
+
+                const title = document.createElement("h3");
+                title.textContent = item.eventName || "Event";
+
+                const details = document.createElement("div");
+                details.className = "registration-details";
+
+                const fields = [
+                    ["Student Name", item.name],
+                    ["Register Number", item.registerNumber],
+                    ["Email", item.email],
+                    ["Department", item.department],
+                    ["Category", item.category],
+                    ["Phone", item.phone],
+                    ["Registered On", item.date]
+                ];
+
+                fields.forEach(function(field) {
+                    if (field[1]) {
+                        const row = document.createElement("p");
+                        const label = document.createElement("strong");
+
+                        label.textContent = field[0] + ": ";
+                        row.appendChild(label);
+                        row.appendChild(
+                            document.createTextNode(field[1])
+                        );
+
+                        details.appendChild(row);
+                    }
+                });
+
+                const status = document.createElement("p");
+                status.className = "status";
+                status.textContent = "✓ Registration Submitted";
+
+                const cancelButton = document.createElement("button");
+                cancelButton.className = "cancel-btn";
+                cancelButton.textContent = "Cancel Registration";
+
+                cancelButton.addEventListener("click", function() {
+                    const confirmed = confirm(
+                        "Are you sure you want to cancel this registration?"
+                    );
+
+                    if (confirmed) {
+                        const latest = JSON.parse(
+                            localStorage.getItem("campusRegistrations") || "[]"
+                        );
+
+                        latest.splice(index, 1);
+
+                        localStorage.setItem(
+                            "campusRegistrations",
+                            JSON.stringify(latest)
+                        );
+
+                        displayRegistrations();
+                    }
+                });
+
+                card.appendChild(badge);
+                card.appendChild(title);
+                card.appendChild(details);
+                card.appendChild(status);
+                card.appendChild(cancelButton);
+
+                registrationList.appendChild(card);
+            });
+
+            totalCount.textContent =
+                "Total Registrations: " + registrations.length;
+        }
+
+        displayRegistrations();
+    </script>
+
+</body>
+</html>

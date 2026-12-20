@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Events | CampusConnect</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+        
+            <div>
+                <h1>🎓CampusConnect</h1>
+                <p>Nova College of Engineering</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a class="active" href="events.html">All Events</a>
+        <a href="technical.html">Technical</a>
+        <a href="cultural.html">Cultural</a>
+        <a href="register.html">Register</a>
+        <a href="my-registrations.html">My Registrations</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <section class="events-hero">
+        <h2><center>Discover All Events</center></h2><br>
+        <p><center>Explore your campus🎉.Find your passion!!Join the excitement. Make memories!</center></p>
+    </section>
+
+    <main class="all-events">
+
+        <div class="event-tools">
+            <input
+                type="text"
+                id="searchBox"
+                placeholder="Search events..."
+                onkeyup="filterEvents()">
+
+            <select id="categoryFilter" onchange="filterEvents()">
+                <option value="all">All Categories</option>
+                <option value="technical">Technical</option>
+                <option value="cultural">Cultural</option>
+                <option value="sports">Sports</option>
+            </select>
+        </div>
+
+        <div class="all-event-grid" id="eventGrid">
+
+            <div class="all-event-card" data-category="technical">
+                <img
+                    src="images/tech.png"
+                    alt="Computer and technology">
+
+                <div class="all-event-info">
+                    <span class="event-label technical-label">TECHNICAL</span>
+                    <h3>Technical Symposium</h3>
+                    <p>Show your coding skills, creativity and innovative ideas.</p>
+                    <p class="event-date">📅 25 October 2026</p>
+                    <p class="event-place">📍 College Auditorium</p>
+                    <a href="register.html"
+                       class="register-btn">Register Now →</a>
+                </div>
+            </div>
+
+            <div class="all-event-card" data-category="cultural">
+                <img
+                    src="images/fest.png"
+                    alt="Music festival">
+
+                <div class="all-event-info">
+                    <span class="event-label cultural-label">CULTURAL</span>
+                    <h3>Cultural Fest</h3>
+                    <p>Enjoy dance, music, singing and colourful performances.</p>
+                    <p class="event-date">📅 30 October 2026</p>
+                    <p class="event-place">📍 Open Air Stage</p>
+                    <a href="register.html"
+                       class="register-btn">Register Now →</a>
+                </div>
+            </div>
+
+            <div class="all-event-card" data-category="sports">
+                <img
+                    src="images/altt.png"
+                    alt="Athletics event">
+
+                <div class="all-event-info">
+                    <span class="event-label sports-label">SPORTS</span>
+                    <h3>Sports Day</h3>
+                    <p>Participate in exciting games and team competitions.</p>
+                    <p class="event-date">📅 5 November 2026</p>
+                    <p class="event-place">📍 College Sports Ground</p>
+                    <a href="register.html"
+                       class="register-btn">Register Now →</a>
+                </div>
+            </div>
+
+            <div class="all-event-card" data-category="technical">
+                <img
+                    src="images/cc.png"
+                    alt="Students working together">
+
+                <div class="all-event-info">
+                    <span class="event-label technical-label">TECHNICAL</span>
+                    <h3>Project Expo</h3>
+                    <p>Present your projects and share your ideas with others.</p>
+                    <p class="event-date">📅 10 November 2026</p>
+                    <p class="event-place">📍 Seminar Hall</p>
+                    <a href="register.html"
+                       class="register-btn">Register Now →</a>
+                </div>
+            </div>
+
+            <div class="all-event-card" data-category="cultural">
+                <img
+                    src="images/music.png"
+                    alt="Concert stage">
+
+                <div class="all-event-info">
+                    <span class="event-label cultural-label">CULTURAL</span>
+                    <h3>Music Night</h3>
+                    <p>Celebrate music and enjoy performances with friends.</p>
+                    <p class="event-date">📅 15 November 2026</p>
+                    <p class="event-place">📍 College Open Stage</p>
+                    <a href="register.html"
+                       class="register-btn">Register Now →</a>
+                </div>
+            </div>
+
+            <div class="all-event-card" data-category="sports">
+                <img
+                    src="images/spp.png"
+                    alt="Outdoor sports activity">
+
+                <div class="all-event-info">
+                    <span class="event-label sports-label">SPORTS</span>
+                    <h3>Sports Tournament</h3>
+                    <p>Bring your team together and compete for the trophy.</p>
+                    <p class="event-date">📅 20 November 2026</p>
+                    <p class="event-place">📍 College Sports Ground</p>
+                    <a href="register.html"
+                       class="register-btn">Register Now →</a>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="noResults" class="no-results">
+            No events found. Try another search.
+        </p>
+
+    </main>
+
+    <footer>
+        <h3>🎓 CampusConnect</h3>
+        <p>Nova College of Engineering</p>
+        <p class="copyright">
+            © 2026 CampusConnect | Connecting Students Through Events
+        </p>
+    </footer>
+
+    <script>
+        function filterEvents() {
+            const searchText =
+                document.getElementById("searchBox").value.toLowerCase();
+
+            const selectedCategory =
+                document.getElementById("categoryFilter").value;
+
+            const cards =
+                document.querySelectorAll(".all-event-card");
+
+            let visibleCount = 0;
+
+            cards.forEach(function(card) {
+                const eventName =
+                    card.querySelector("h3").textContent.toLowerCase();
+
+                const eventDescription =
+                    card.querySelector("p").textContent.toLowerCase();
+
+                const category = card.dataset.category;
+
+                const matchesSearch =
+                    eventName.includes(searchText) ||
+                    eventDescription.includes(searchText);
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+
+                if (matchesSearch && matchesCategory) {
+                    card.style.display = "block";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+    </script>
+
+</body>
+</html>

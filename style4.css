@@ -1,0 +1,273 @@
+/* ===== GENERAL SETTINGS ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f6fc;
+    color: #252b40;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: linear-gradient(120deg, #10254b, #18396d);
+    color: white;
+    padding: 22px 6%;
+}
+
+.logo {
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.header p {
+    color: #e0e8f8;
+    font-size: 16px;
+    margin-top: 4px;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+nav a {
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 12px;
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+     background-color: #7041c1;
+    color: #10254b;
+}
+
+/* ===== CULTURAL HERO ===== */
+.cultural-hero {
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 55px 20px;
+    color: white;
+
+    background: linear-gradient(
+        120deg,
+        #202d70,
+        #343b91,
+        #292e72
+    );
+}
+
+.cultural-hero .eyebrow {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.cultural-hero h1 {
+    color: white;
+    font-size: 44px;
+    margin-bottom: 15px;
+}
+
+.cultural-hero p {
+    color: #f0f2ff;
+    font-size: 17px;
+}
+
+/* ===== CULTURAL EVENTS SECTION ===== */
+.cultural-events {
+    padding: 50px 7%;
+    background-color: #f5f6fc;
+}
+
+.cultural-events h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #1c2d5b;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    text-align: center;
+    color: #687087;
+    margin-bottom: 30px;
+}
+
+/* ===== EVENTS GRID ===== */
+.cultural-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* ===== EVENT CARDS ===== */
+.cultural-card {
+    background-color: white;
+    border: 1px solid #e5e9f4;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(25, 39, 80, 0.10);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.cultural-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(25, 39, 80, 0.17);
+}
+
+/* ===== EVENT PHOTOS ===== */
+.cultural-card img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+/* ===== EVENT DETAILS ===== */
+.cultural-info {
+    padding: 20px;
+}
+
+.cultural-info h3 {
+    color: #1c2d5b;
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.cultural-info p {
+    color: #626b80;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* ===== CATEGORY LABEL ===== */
+.cultural-label {
+    display: inline-block;
+    background-color: #f9e2f1;
+    color: #96366d;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ===== REGISTER BUTTON ===== */
+.cultural-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 11px 18px;
+    background-color: #263e7a;
+    color: white;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.cultural-btn:hover {
+    background-color: #7041c1;
+    color: #17254d;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: linear-gradient(120deg, #10254b, #18396d);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 25px;
+}
+
+footer p {
+    color: #e0e8f8;
+    font-size: 14px;
+}
+
+/* ===== TABLET RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .cultural-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cultural-hero h1 {
+        font-size: 36px;
+    }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 6px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 8px 9px;
+    }
+
+    .cultural-hero {
+        min-height: 280px;
+        padding: 35px 15px;
+    }
+
+    .cultural-hero h1 {
+        font-size: 30px;
+    }
+
+    .cultural-hero p {
+        font-size: 15px;
+    }
+
+    .cultural-events {
+        padding: 35px 5%;
+    }
+
+    .cultural-events h2 {
+        font-size: 26px;
+    }
+
+    .cultural-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .cultural-card img {
+        height: 220px;
+    }
+}

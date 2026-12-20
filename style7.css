@@ -1,0 +1,390 @@
+/* ===== GENERAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f6fc;
+    color: #252b40;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: linear-gradient(120deg, #10254b, #18396d);
+    color: white;
+    padding: 22px 6%;
+}
+
+.logo {
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.header p {
+    color: #e0e8f8;
+    font-size: 16px;
+    margin-top: 4px;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+nav a {
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 12px;
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #7041c1;
+    color: #10254b;
+}
+
+/* ===== HERO SECTION ===== */
+.about-hero {
+    min-height: 320px;
+    padding: 55px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+
+    background: linear-gradient(
+        120deg,
+        #202d70,
+        #343b91,
+        #292e72
+    );
+}
+
+.about-hero .eyebrow {
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.about-hero h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.about-hero p:last-child {
+    color: #f0f2ff;
+    font-size: 17px;
+}
+
+/* ===== INTRODUCTION ===== */
+.about-intro {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 65px 8%;
+    background-color: #f5f6fc;
+}
+
+.intro-content h2 {
+    color: #1c2d5b;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.intro-content p {
+    color: #626b80;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.intro-visual {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    border-radius: 18px;
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #263e7a,
+        #4748a0
+    );
+
+    box-shadow: 0 10px 25px rgba(25, 39, 80, 0.15);
+}
+
+.visual-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.intro-visual h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.intro-visual p {
+    color: #e1e5ff;
+    font-size: 14px;
+}
+
+/* ===== VISION AND MISSION ===== */
+.vision-mission {
+    padding: 55px 8%;
+    text-align: center;
+    background-color: white;
+}
+
+.vision-mission h2,
+.about-features h2,
+.why-us h2 {
+    color: #1c2d5b;
+    font-size: 31px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.section-description {
+    color: #687087;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.purpose-card {
+    padding: 30px;
+    background-color: #f5f6fc;
+    border: 1px solid #e5e9f4;
+    border-radius: 14px;
+    transition: 0.3s ease;
+}
+
+.purpose-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(25, 39, 80, 0.10);
+}
+
+.purpose-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.purpose-card h3 {
+    color: #263e7a;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.purpose-card p {
+    color: #626b80;
+    font-size: 15px;
+}
+
+/* ===== FEATURES ===== */
+.about-features {
+    padding: 60px 7%;
+    background-color: #f5f6fc;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.feature-card {
+    padding: 27px 22px;
+    background-color: white;
+    border: 1px solid #e5e9f4;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(25, 39, 80, 0.07);
+    transition: 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(25, 39, 80, 0.13);
+}
+
+.feature-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    color: #1c2d5b;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #626b80;
+    font-size: 14px;
+}
+
+/* ===== WHY CHOOSE US ===== */
+.why-us {
+    padding: 55px 20px;
+    text-align: center;
+    background-color: white;
+}
+
+.why-content {
+    max-width: 600px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.why-content p {
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    background-color: #f5f6fc;
+    color: #36466d;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.explore-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 13px 25px;
+    border-radius: 8px;
+    background-color: #263e7a;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.explore-btn:hover {
+    background-color: #7041c1;
+    color: #17254d;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: linear-gradient(120deg, #10254b, #18396d);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+footer p {
+    color: #e0e8f8;
+    font-size: 14px;
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 900px) {
+    .about-intro {
+        grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-hero h1 {
+        font-size: 36px;
+    }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+    .header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 6px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 8px 9px;
+    }
+
+    .about-hero {
+        min-height: 260px;
+        padding: 35px 15px;
+    }
+
+    .about-hero h1 {
+        font-size: 29px;
+    }
+
+    .about-hero p:last-child {
+        font-size: 14px;
+    }
+
+    .about-intro,
+    .vision-mission,
+    .about-features {
+        padding: 40px 5%;
+    }
+
+    .intro-content h2,
+    .vision-mission h2,
+    .about-features h2,
+    .why-us h2 {
+        font-size: 26px;
+    }
+
+    .purpose-grid,
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .purpose-card,
+    .feature-card {
+        padding: 23px 18px;
+    }
+
+    .why-us {
+        padding: 40px 5%;
+    }
+
+    .why-content p {
+        font-size: 14px;
+    }
+}

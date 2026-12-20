@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration | CampusConnect</title>
+    <link rel="stylesheet" href="style5.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">🎓 CampusConnect</div>
+        <p>Nova College of Engineering</p>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="events.html">All Events</a>
+            <a href="technical.html">Technical</a>
+            <a href="cultural.html">Cultural</a>
+            <a href="register.html">Register</a>
+            <a href="my-registrations.html">My Registrations</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="register-hero">
+        <p>YOUR CAMPUS EXPERIENCE STARTS HERE</p>
+        <h1>Event Registration 📝</h1>
+        <p>Join an event, showcase your talent, and make memories!</p>
+    </section>
+
+    <!-- Registration Form -->
+    <main class="register-section">
+
+        <div class="register-card">
+            <h2>Register for an Event</h2>
+            <p class="form-description">
+                Fill in your details to register for your favourite event.
+            </p>
+
+            <form id="registrationForm">
+
+                <div class="form-group">
+                    <label for="studentName">Student Name</label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        name="studentName"
+                        placeholder="Enter your full name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerNumber">Register Number</label>
+                    <input
+                        type="text"
+                        id="registerNumber"
+                        name="registerNumber"
+                        placeholder="Enter your register number"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <select id="department" name="department" required>
+                        <option value="">Select your department</option>
+                        <option value="BCA">BCA</option>
+                        <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+                        <option value="B.Tech CSE">B.Tech CSE</option>
+                        <option value="B.Tech IT">B.Tech IT</option>
+                        <option value="B.Com">B.Com</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Event Category</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select category</option>
+                        <option value="Technical">Technical</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Sports">Sports</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventName">Choose Event</label>
+                    <select id="eventName" name="eventName" required>
+                        <option value="">Select an event</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Registration
+                </button>
+
+                <p id="message" role="status"></p>
+
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 CampusConnect | Nova College of Engineering</p>
+        <p>Learn • Connect • Celebrate</p>
+    </footer>
+
+    <script>
+        const category = document.getElementById("category");
+        const eventName = document.getElementById("eventName");
+        const form = document.getElementById("registrationForm");
+        const message = document.getElementById("message");
+
+        const events = {
+            Technical: [
+                "Paper Presentation",
+                "Code Debugging",
+                "Project Expo",
+                "Tech Quiz",
+                "Web Design Challenge",
+                "Innovation Challenge"
+            ],
+            Cultural: [
+                "Music Night",
+                "College Cultural Fest",
+                "Dance Competition",
+                "Talent Show",
+                "Art and Painting",
+                "Freshers Day"
+            ],
+            Sports: [
+                "Sports Day",
+                "Sports Tournament"
+            ]
+        };
+
+        function loadEvents(selectedEvent = "") {
+            const selectedCategory = category.value;
+
+            eventName.innerHTML =
+                '<option value="">Select an event</option>';
+
+            const eventList = events[selectedCategory] || [];
+
+            eventList.forEach(function(event) {
+                const option = document.createElement("option");
+                option.value = event;
+                option.textContent = event;
+
+                if (event === selectedEvent) {
+                    option.selected = true;
+                }
+
+                eventName.appendChild(option);
+            });
+        }
+
+        category.addEventListener("change", function() {
+            loadEvents();
+        });
+
+        // Preselect an event when opened from an event card
+        const params = new URLSearchParams(window.location.search);
+        const requestedEvent = params.get("event");
+
+        if (requestedEvent) {
+            for (const type in events) {
+                if (events[type].includes(requestedEvent)) {
+                    category.value = type;
+                    loadEvents(requestedEvent);
+                    break;
+                }
+            }
+        }
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const registration = {
+                name: document.getElementById("studentName").value.trim(),
+                registerNumber: document.getElementById("registerNumber").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                department: document.getElementById("department").value,
+                category: category.value,
+                eventName: eventName.value,
+                phone: document.getElementById("phone").value,
+                date: new Date().toLocaleDateString()
+            };
+
+            try {
+                const saved = JSON.parse(
+                    localStorage.getItem("campusRegistrations") || "[]"
+                );
+
+                saved.push(registration);
+
+                localStorage.setItem(
+                    "campusRegistrations",
+                    JSON.stringify(saved)
+                );
+
+                message.textContent =
+                    "Registration successful! You have registered for " +
+                    registration.eventName + ".";
+                message.className = "success-message";
+
+                form.reset();
+                eventName.innerHTML =
+                    '<option value="">Select an event</option>';
+
+            } catch (error) {
+                message.textContent =
+                    "Unable to save registration in this browser. Please try again.";
+                message.className = "error-message";
+            }
+        });
+    </script>
+
+</body>
+</html>

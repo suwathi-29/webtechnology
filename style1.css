@@ -1,0 +1,195 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f0ff;
+    color: #29204b;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #101b40, #283e78);
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+/* Navigation */
+nav {
+         background: linear-gradient(120deg, #10254b, #18396d);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+nav a:hover {
+    background-color: #7041c1;
+
+}
+
+/* Welcome section with college background */
+.welcome {
+    background-image: url("images/clgg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 420px;
+    padding: 100px 20px;
+    text-align: center;
+    color: white;
+}
+
+/* Text visibility over background */
+.welcome h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px black;
+}
+
+.welcome p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    font-size: 18px;
+    line-height: 1.7;
+    text-shadow: 1px 1px 4px black;
+}
+
+/* Explore button */
+.btn {
+    display: inline-block;
+    background-color: blueviolet;
+    color: #241747;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color:white;
+}
+
+/* Upcoming events */
+.upcoming {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.upcoming h2 {
+    color: #392568;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.event-container {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.event-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #d8d0eb;
+    flex: 1 1 250px;
+    max-width: 350px;
+    text-align: left;
+}
+
+.event-card h3 {
+    color: #392568;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.event-card p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+/* Footer */
+footer {
+    background-color: #241747;
+    color: white;
+    text-align: center;
+    padding: 22px 10px;
+    line-height: 1.8;
+}
+
+footer p:last-child {
+    color: #d2c5ef;
+    font-size: 14px;
+}
+
+/* Mobile screen */
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav {
+        padding: 12px 8px;
+        gap: 6px;
+    }
+
+    nav a {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .welcome {
+        min-height: 400px;
+        padding: 90px 18px;
+    }
+
+    .welcome h2 {
+        font-size: 29px;
+    }
+
+    .welcome p {
+        font-size: 16px;
+    }
+
+    .upcoming h2 {
+        font-size: 26px;
+    }
+
+    .event-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .event-card {
+        width: 100%;
+        max-width: 400px;
+        flex: auto;
+    }
+}

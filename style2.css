@@ -1,0 +1,342 @@
+/* ===== GENERAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f6fc;
+    color: #252b40;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ===== HEADER AND NAVIGATION BACKGROUND ===== */
+.header {
+    background: linear-gradient(120deg, #10254b, #18396d);
+    color: white;
+   padding: 15px 40px;
+}
+
+.logo {
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.header p {
+    color: #e0e8f8;
+    font-size: 16px;
+    margin-top: 4px;
+}
+.header h1{
+    font-size: 24px;
+}
+
+/* ===== NAVIGATION BAR ===== */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+     background: linear-gradient(120deg, #10254b, #18396d);
+}
+
+nav a {
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 12px;
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+        background-color: #7041c1;
+
+    color: #10254b;
+}
+
+/* ===== ALL EVENTS HERO BACKGROUND ===== */
+.events-hero {
+    min-height: 50px;
+    
+    padding: 55px 20px;
+   
+    
+
+    background: linear-gradient(
+        120deg,
+        #202d70,
+        #343b91,
+        #292e72
+    );
+}
+
+.events-hero .eyebrow {
+    color: #f5ca72;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.events-hero h2 {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 15px;
+    text-align:center;
+}
+
+.events-hero p {
+    color: white;
+    font-size: 17px;
+}
+
+/* ===== EVENTS CONTENT SECTION ===== */
+.all-events {
+    padding: 50px 7%;
+    background-color: #f5f6fc;
+}
+
+.all-events h2 {
+    text-align: center;
+    color: #1c2d5b;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    text-align: center;
+    color: #687087;
+    margin-bottom: 30px;
+}
+
+/* ===== SEARCH AND CATEGORY FILTER ===== */
+.event-tools {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 1100px;
+    margin: 0 auto 30px;
+}
+
+.event-tools input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 18px;
+    border: 1px solid #d5dbea;
+    border-radius: 10px;
+    background-color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.event-tools select {
+    padding: 15px;
+    border: 1px solid #d5dbea;
+    border-radius: 10px;
+    background-color: white;
+    color: #26345c;
+    font-size: 14px;
+}
+
+.event-tools input:focus,
+.event-tools select:focus {
+    border-color: #344c91;
+    box-shadow: 0 0 0 3px rgba(52, 76, 145, 0.12);
+}
+
+/* ===== EVENTS GRID ===== */
+.all-event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* ===== EVENT CARDS ===== */
+.all-event-card {
+    background-color: white;
+    border: 1px solid #e5e9f4;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(25, 39, 80, 0.10);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.all-event-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(25, 39, 80, 0.17);
+}
+
+/* ===== EVENT IMAGES ===== */
+.all-event-card img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+/* ===== EVENT DETAILS ===== */
+.all-event-info {
+    padding: 20px;
+}
+
+.all-event-info h3 {
+    color: #1c2d5b;
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.all-event-info p {
+    color: #626b80;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* ===== CATEGORY LABELS ===== */
+.event-label {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.technical-label {
+    background-color: #e0e9ff;
+    color: #254c9c;
+}
+
+.cultural-label {
+    background-color: #f9e2f1;
+    color: #96366d;
+}
+
+.sports-label {
+    background-color: #ddf5e7;
+    color: #247747;
+}
+
+/* ===== REGISTER BUTTON ===== */
+.register-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 11px 18px;
+    background-color: #263e7a;
+    color: white;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.register-btn:hover {
+   background-color: #7041c1;
+    color: #17254d;
+}
+
+/* ===== NO RESULTS MESSAGE ===== */
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    color: #687087;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: linear-gradient(120deg, #10254b, #18396d);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 25px;
+}
+
+footer p {
+    color: #e0e8f8;
+    font-size: 14px;
+}
+
+/* ===== TABLET SCREEN ===== */
+@media (max-width: 900px) {
+    .all-event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .events-hero h1 {
+        font-size: 36px;
+    }
+}
+
+/* ===== MOBILE SCREEN ===== */
+@media (max-width: 600px) {
+    .header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 6px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 8px 9px;
+    }
+
+    .events-hero {
+        min-height: 280px;
+        padding: 35px 15px;
+    }
+
+    .events-hero h1 {
+        font-size: 30px;
+    }
+
+    .events-hero p {
+        font-size: 15px;
+    }
+
+    .all-events {
+        padding: 35px 5%;
+    }
+
+    .all-events h2 {
+        font-size: 26px;
+    }
+
+    .event-tools {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .event-tools input,
+    .event-tools select {
+        width: 100%;
+    }
+
+    .all-event-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .all-event-card img {
+        height: 220px;
+    }
+}

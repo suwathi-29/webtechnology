@@ -1,0 +1,266 @@
+/* ===== GENERAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f6fc;
+    color: #252b40;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: linear-gradient(120deg, #10254b, #18396d);
+    color: white;
+    padding: 22px 6%;
+}
+
+.logo {
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.header p {
+    color: #e0e8f8;
+    font-size: 16px;
+    margin-top: 4px;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+nav a {
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 12px;
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #7041c1;
+    color: #10254b;
+}
+
+/* ===== HERO SECTION ===== */
+.register-hero {
+    min-height: 270px;
+    padding: 50px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+
+    background: linear-gradient(
+        120deg,
+        #202d70,
+        #343b91,
+        #292e72
+    );
+}
+
+.register-hero p:first-child {
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.register-hero h1 {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.register-hero p:last-child {
+    color: #f0f2ff;
+    font-size: 16px;
+}
+
+/* ===== REGISTRATION SECTION ===== */
+.register-section {
+    padding: 50px 20px 65px;
+    background-color: #f5f6fc;
+}
+
+/* ===== FORM CARD ===== */
+.register-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 16px;
+    border: 1px solid #e5e9f4;
+    box-shadow: 0 8px 28px rgba(25, 39, 80, 0.10);
+}
+
+.register-card h2 {
+    text-align: center;
+    color: #1c2d5b;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.form-description {
+    text-align: center;
+    color: #687087;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* ===== FORM FIELDS ===== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #26345c;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d5dbea;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #252b40;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #344c91;
+    box-shadow: 0 0 0 3px rgba(52, 76, 145, 0.12);
+}
+
+/* ===== SUBMIT BUTTON ===== */
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #263e7a;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submit-btn:hover {
+   background-color: #7041c1;
+    color: #17254d;
+}
+
+/* ===== FORM MESSAGES ===== */
+#message {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.success-message {
+    color: #247747;
+}
+
+.error-message {
+    color: #b42318;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: linear-gradient(120deg, #10254b, #18396d);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+footer p {
+    color: #e0e8f8;
+    font-size: 14px;
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 900px) {
+    .register-hero h1 {
+        font-size: 36px;
+    }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+    .header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 6px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 8px 9px;
+    }
+
+    .register-hero {
+        min-height: 240px;
+        padding: 35px 15px;
+    }
+
+    .register-hero h1 {
+        font-size: 29px;
+    }
+
+    .register-hero p:last-child {
+        font-size: 14px;
+    }
+
+    .register-section {
+        padding: 30px 15px 45px;
+    }
+
+    .register-card {
+        padding: 23px 18px;
+    }
+
+    .register-card h2 {
+        font-size: 24px;
+    }
+}
